@@ -1,31 +1,30 @@
-﻿# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-
+﻿
 # Environment variables and secrets
 .env
 .env.*
 !.env.example
 
-# Frontend
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# ML model files and datasets
+# Keep these locally for now; we'll decide what belongs in GitHub.
+*.pkl
+
+# Node
 node_modules/
 dist/
 
-# Editors
+# IDE and operating system
 .vscode/
 .idea/
-
-# Operating system
 .DS_Store
 Thumbs.db
 
-# Testing and coverage
-.pytest_cache/
-.coverage
-htmlcov/
-
 # Logs
 *.log
+
