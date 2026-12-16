@@ -110,7 +110,7 @@ Admin Verifies and Closes
 
 ## Project Structure
 
-```text
+
 CivicPulseAI/
 │
 ├── backend/
@@ -120,6 +120,7 @@ CivicPulseAI/
 │   │   ├── models/
 │   │   ├── schemas/
 │   │   ├── services/
+│   │   ├── __init__.py
 │   │   └── main.py
 │   │
 │   ├── ml/
@@ -128,34 +129,45 @@ CivicPulseAI/
 │   │   ├── predict_priority.py
 │   │   └── train_priority_model.py
 │   │
-│   ├── .env
-│   └── requirements.txt
+│   └── .gitignore
 │
 ├── frontend/
+│   ├── public/
 │   ├── src/
+│   │   ├── assets/
 │   │   ├── components/
 │   │   ├── services/
+│   │   ├── App.css
 │   │   ├── App.jsx
-│   │   └── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
 │   │
-│   └── package.json
-│
-├── screenshots/
-│   ├── login.png
-│   ├── dashboard.png
-│   ├── report-issue.png
-│   ├── issue-details1.png
-│   ├── issue-details2.png
-│   ├── departments.png
-│   ├── analytics1.png
-│   ├── analytics2.png
-│   └── complaint-map.png
+│   ├── .gitignore
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
 │
 ├── docs/
 ├── tests/
+│
+├── screenshots/
+│   ├── analytics1.png
+│   ├── analytics2.png
+│   ├── complaint-map.png
+│   ├── dashboard.png
+│   ├── departments.png
+│   ├── issue-details1.png
+│   ├── issue-details2.png
+│   ├── login.png
+│   └── report-issue.png
+│
 ├── .gitignore
+├── package.json
+├── package-lock.json
 └── README.md
-```
+
 
 ## Installation and Setup
 
