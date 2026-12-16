@@ -110,7 +110,7 @@ Admin Verifies and Closes
 
 ## Project Structure
 
-
+```text
 CivicPulseAI/
 │
 ├── backend/
@@ -167,7 +167,9 @@ CivicPulseAI/
 ├── package.json
 ├── package-lock.json
 └── README.md
+```
 
+*Note: Environment files, virtual environments, dependency folders, and Python cache files are excluded from this representation.*
 
 ## Installation and Setup
 
@@ -208,13 +210,9 @@ Activate the virtual environment on Windows:
 .venv\Scripts\activate
 ```
 
-Install the required Python dependencies:
+Install the Python dependencies required by the backend.
 
-```bash
-pip install -r requirements.txt
-```
-
-Create a local `.env` file inside the `backend` directory and configure your own database credentials and secret key.
+Create a local `.env` file inside the `backend` directory and configure your database credentials and secret key.
 
 Example configuration:
 
@@ -223,7 +221,9 @@ DATABASE_URL=postgresql://username:password@localhost:5432/civicpulse
 SECRET_KEY=your_own_secure_secret_key
 ```
 
-Replace the example values with your actual PostgreSQL credentials and a securely generated secret key. Do not upload your `.env` file to GitHub.
+Replace the example values with your actual PostgreSQL credentials and a securely generated secret key.
+
+**Never upload your `.env` file or secret keys to GitHub.**
 
 Start the backend server:
 
