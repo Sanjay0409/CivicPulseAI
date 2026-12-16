@@ -14,7 +14,13 @@ function Departments({ token }) {
         setError('')
 
         const data = await getDepartments(token)
-        setDepartments(data)
+
+        // Sort departments by ID in ascending order
+        const sortedDepartments = [...data].sort(
+          (a, b) => a.id - b.id
+        )
+
+        setDepartments(sortedDepartments)
       } catch (err) {
         setError(err.message)
       } finally {
@@ -68,17 +74,15 @@ function Departments({ token }) {
                 <strong>Department ID:</strong> {department.id}
               </p>
 
-              {department.contact_email && (
-                <p>
-                  <strong>Email:</strong> {department.contact_email}
-                </p>
-              )}
+              <p>
+                <strong>Email:</strong>{' '}
+                {department.contact_email || 'Contact information unavailable'}
+              </p>
 
-              {department.contact_phone && (
-                <p>
-                  <strong>Phone:</strong> {department.contact_phone}
-                </p>
-              )}
+              <p>
+                <strong>Phone:</strong>{' '}
+                {department.contact_phone || 'Contact information unavailable'}
+              </p>
             </div>
 
             <span className="department-status">
