@@ -1685,3 +1685,304 @@ td:first-child {
     gap: 12px;
   }
 }
+
+
+/* =================================
+   CIVICPULSE - STAFF MANAGEMENT UI
+================================= */
+
+.staff-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+}
+
+.staff-page .section-heading {
+  margin-bottom: 0;
+}
+
+/* Staff cards */
+
+.staff-form-card {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0;
+  padding: 27px;
+  background: #ffffff;
+  border: 1px solid #e9edf4;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(20, 35, 60, 0.04);
+}
+
+.staff-form-heading {
+  margin-bottom: 22px;
+}
+
+.staff-form-heading h3 {
+  color: #405573;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.staff-form-heading p {
+  color: #8993a4;
+  font-size: 12px;
+}
+
+/* Staff form */
+
+.staff-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.staff-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.staff-form-group label {
+  color: #405573;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.staff-form-group input,
+.staff-form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #344765;
+  font-size: 13px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.staff-form-group input:focus,
+.staff-form-group select:focus {
+  border-color: #4385e8;
+  box-shadow: 0 0 0 3px rgba(67, 133, 232, 0.1);
+}
+
+.staff-form-group input::placeholder {
+  color: #a3adbb;
+}
+
+/* Primary buttons */
+
+.staff-submit-button {
+  grid-column: 1 / -1;
+  width: fit-content;
+  min-width: 190px;
+  padding: 12px 20px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.staff-submit-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.staff-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Staff search */
+
+#staff-search {
+  max-width: 450px;
+}
+
+/* Staff list */
+
+.staff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 22px;
+}
+
+.staff-member-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 22px;
+  background: #ffffff;
+  border: 1px solid #e9edf4;
+  border-radius: 11px;
+  transition: 0.2s;
+}
+
+.staff-member-card:hover {
+  border-color: #c9dcfa;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.06);
+}
+
+.staff-member-details {
+  min-width: 0;
+}
+
+.staff-member-details h4 {
+  color: #344765;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.staff-member-details p {
+  color: #7b8798;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* Active and inactive labels */
+
+.staff-status {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.staff-status.active {
+  background: #e9f9f0;
+  color: #16834e;
+}
+
+.staff-status.inactive {
+  background: #fff0f0;
+  color: #d13e3e;
+}
+
+/* Staff action buttons */
+
+.staff-member-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.staff-member-actions button {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 7px;
+  background: #edf4ff;
+  color: #2563c9;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.staff-member-actions button:first-child:hover {
+  background: #dceaff;
+}
+
+.staff-member-actions button:last-child {
+  background: #fff0f0;
+  color: #d13e3e;
+}
+
+.staff-member-actions button:last-child:hover {
+  background: #ffe0e0;
+}
+
+/* Edit form cancel button */
+
+.staff-form button[type="button"] {
+  width: fit-content;
+  padding: 12px 20px;
+  background: #edf1f7;
+  color: #475569;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.staff-form button[type="button"]:hover {
+  background: #e2e8f0;
+}
+
+/* Messages */
+
+.staff-page .login-error {
+  margin-bottom: 0;
+}
+
+.staff-success {
+  color: #16834e;
+  background: #e9f9f0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* Responsive staff layout */
+
+@media (max-width: 700px) {
+  .staff-form-card {
+    padding: 19px;
+  }
+
+  .staff-form {
+    grid-template-columns: 1fr;
+  }
+
+  .staff-member-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .staff-member-actions {
+    width: 100%;
+  }
+
+  .staff-member-actions button {
+    flex: 1;
+  }
+
+  .staff-submit-button {
+    width: 100%;
+  }
+}
+
+/* Improve text visibility in Create Department Staff form */
+
+.staff-form-group input {
+  color: #172033 !important;
+  -webkit-text-fill-color: #172033 !important;
+  opacity: 1;
+}
+
+.staff-form-group input::placeholder {
+  color: #8491a5 !important;
+  opacity: 1;
+}
+
+/* Chrome autofill text colour */
+.staff-form-group input:-webkit-autofill,
+.staff-form-group input:-webkit-autofill:hover,
+.staff-form-group input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #172033 !important;
+  transition: background-color 9999s ease-in-out 0s;
+}

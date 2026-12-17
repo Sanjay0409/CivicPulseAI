@@ -1,6 +1,7 @@
 
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from datetime import datetime
+from typing import Optional
 
 
 class UserCreate(BaseModel):
@@ -14,11 +15,17 @@ class UserLogin(BaseModel):
     password: str
 
 
+class UserUpdate(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=2, max_length=100)
+    email: Optional[EmailStr] = None
+
+
 class UserResponse(BaseModel):
     id: int
     name: str
     email: EmailStr
     role: str
+    department_id: Optional[int] = None
     is_active: bool
     created_at: datetime
 

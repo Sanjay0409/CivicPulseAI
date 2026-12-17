@@ -1,17 +1,51 @@
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator, model_validator
 from datetime import datetime
 from typing import Optional
 
 
+VALID_CATEGORIES = {
+    "road_damage",
+    "garbage",
+    "water_leakage",
+    "streetlight",
+    "drainage",
+    "other"
+}
+
+
 # Schema for submitting a new civic issue
 class IssueCreate(BaseModel):
-    title: str
-    description: str
+    title: str = Field(min_length=5, max_length=150)
+    description: str = Field(min_length=10, max_length=2000)
     category: str
-    location: str
-    latitude: Optional[float] = None
-    longitude: Optional[float] = None
+    location: str = Field(min_length=3, max_length=200)
+    latitude: Optional[float] = Field(default=None, ge=-90, le=90)
+    longitude: Optional[float] = Field(default=None, ge=-180, le=180)
+
+    @field_validator("title", "description", "location")
+    @classmethod
+    def clean_text(cls, value: str) -> str:
+        value = " ".join(value.split())
+        if not value:
+            raise ValueError("This field cannot be empty")
+        return value
+
+    @field_validator("category")
+    @classmethod
+    def validate_category(cls, value: str) -> str:
+        value = value.strip().lower()
+        if value not in VALID_CATEGORIES:
+            raise ValueError("Invalid issue category")
+        return value
+
+    @model_validator(mode="after")
+    def validate_coordinates(self):
+        if (self.latitude is None) != (self.longitude is None):
+            raise ValueError(
+                "Latitude and longitude must be provided together"
+            )
+        return self
 
 
 # Schema for returning issue details

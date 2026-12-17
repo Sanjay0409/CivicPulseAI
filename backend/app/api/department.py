@@ -1,6 +1,7 @@
+
 from app.core.security import hash_password
 from app.schemas.department import DepartmentStaffCreate
-from app.schemas.user import UserResponse
+from app.schemas.user import UserResponse, UserUpdate
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -27,7 +28,6 @@ def create_department(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    # Only administrators can create departments
     if current_user.role != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -72,6 +72,26 @@ def get_departments(
     return departments
 
 
+# GET ALL DEPARTMENT STAFF (ADMIN ONLY)
+# Keep this route before /{department_id}
+@router.get("/staff", response_model=list[UserResponse])
+def get_all_department_staff(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only administrators can view department staff"
+        )
+
+    staff_members = db.query(User).filter(
+        User.role == "department_staff"
+    ).order_by(User.name).all()
+
+    return staff_members
+
+
 # GET A DEPARTMENT BY ID
 @router.get("/{department_id}", response_model=DepartmentResponse)
 def get_department_by_id(
@@ -105,14 +125,12 @@ def create_department_staff(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    # Only administrators can create department staff
     if current_user.role != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Only administrators can create department staff"
         )
 
-    # Check whether the department exists and is active
     department = db.query(Department).filter(
         Department.id == department_id,
         Department.is_active == True
@@ -124,7 +142,6 @@ def create_department_staff(
             detail="Active department not found"
         )
 
-    # Prevent duplicate email addresses
     existing_user = db.query(User).filter(
         User.email == staff_data.email
     ).first()
@@ -135,7 +152,6 @@ def create_department_staff(
             detail="Email already registered"
         )
 
-    # Create the department staff account
     new_staff = User(
         name=staff_data.name,
         email=staff_data.email,
@@ -150,3 +166,99 @@ def create_department_staff(
     db.refresh(new_staff)
 
     return new_staff
+
+
+# UPDATE DEPARTMENT STAFF (ADMIN ONLY)
+@router.patch("/staff/{staff_id}", response_model=UserResponse)
+def update_department_staff(
+    staff_id: int,
+    staff_data: UserUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only administrators can update department staff"
+        )
+
+    staff_member = db.query(User).filter(
+        User.id == staff_id,
+        User.role == "department_staff"
+    ).first()
+
+    if not staff_member:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Department staff not found"
+        )
+
+    update_data = staff_data.model_dump(exclude_unset=True)
+
+    if not update_data:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="No update data provided"
+        )
+
+    if "name" in update_data:
+        new_name = update_data["name"].strip()
+
+        if not new_name:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Name cannot be empty"
+            )
+
+        staff_member.name = new_name
+
+    if "email" in update_data:
+        existing_user = db.query(User).filter(
+            User.email == update_data["email"],
+            User.id != staff_id
+        ).first()
+
+        if existing_user:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Email already registered"
+            )
+
+        staff_member.email = update_data["email"]
+
+    db.commit()
+    db.refresh(staff_member)
+
+    return staff_member
+
+
+# ACTIVATE / DEACTIVATE DEPARTMENT STAFF (ADMIN ONLY)
+@router.patch("/staff/{staff_id}/status", response_model=UserResponse)
+def update_department_staff_status(
+    staff_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only administrators can change staff status"
+        )
+
+    staff_member = db.query(User).filter(
+        User.id == staff_id,
+        User.role == "department_staff"
+    ).first()
+
+    if not staff_member:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Department staff not found"
+        )
+
+    staff_member.is_active = not staff_member.is_active
+
+    db.commit()
+    db.refresh(staff_member)
+
+    return staff_member
