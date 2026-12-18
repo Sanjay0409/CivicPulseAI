@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-import Login from './components/Login'
+import Login from "./components/login.jsx";
 import ReportIssue from './components/ReportIssue'
 import Departments from './components/Departments'
 import IssueDetails from './components/IssueDetails'
