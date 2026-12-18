@@ -16,6 +16,10 @@ function ManageStaff({ token }) {
   const [search, setSearch] = useState('')
   const [editingStaff, setEditingStaff] = useState(null)
 
+  const [resettingStaff, setResettingStaff] = useState(null)
+  const [newPassword, setNewPassword] = useState('')
+  const [resetting, setResetting] = useState(false)
+
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -123,6 +127,7 @@ function ManageStaff({ token }) {
       email: member.email
     })
 
+    setResettingStaff(null)
     setError('')
     setSuccess('')
   }
@@ -159,6 +164,66 @@ function ManageStaff({ token }) {
       await loadData()
     } catch (err) {
       setError(err.message)
+    }
+  }
+
+  function startPasswordReset(member) {
+    setResettingStaff(member)
+    setNewPassword('')
+    setEditingStaff(null)
+    setError('')
+    setSuccess('')
+  }
+
+  async function handlePasswordReset(e) {
+    e.preventDefault()
+    setError('')
+    setSuccess('')
+
+    if (newPassword.length < 12) {
+      setError('Password must contain at least 12 characters.')
+      return
+    }
+
+    if (!window.confirm(
+      `Are you sure you want to reset the password for ${resettingStaff.name}?`
+    )) {
+      return
+    }
+
+    setResetting(true)
+
+    try {
+      const response = await fetch(
+        `${API_URL}/departments/staff/${resettingStaff.id}/password`,
+        {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            new_password: newPassword
+          })
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.detail || 'Unable to reset staff password.')
+      }
+
+      setSuccess(
+        `Password reset successfully for ${resettingStaff.name}!`
+      )
+
+      setResettingStaff(null)
+      setNewPassword('')
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setResetting(false)
     }
   }
 
@@ -274,6 +339,7 @@ function ManageStaff({ token }) {
                 value={form.password}
                 onChange={handleChange}
                 required
+                minLength={12}
               />
             </div>
 
@@ -334,9 +400,8 @@ function ManageStaff({ token }) {
                 <div className="staff-member-details">
                   <h4>{member.name}</h4>
                   <p>{member.email}</p>
-                  <p>
-                    {getDepartmentName(member.department_id)}
-                  </p>
+                  <p>{getDepartmentName(member.department_id)}</p>
+
                   <span
                     className={
                       member.is_active
@@ -358,11 +423,75 @@ function ManageStaff({ token }) {
 
                   <button
                     type="button"
+                    onClick={() => startPasswordReset(member)}
+                  >
+                    Reset Password
+                  </button>
+
+                  <button
+                    type="button"
                     onClick={() => toggleStaffStatus(member)}
                   >
                     {member.is_active ? 'Deactivate' : 'Activate'}
                   </button>
                 </div>
+
+                {resettingStaff?.id === member.id && (
+                  <div className="staff-form-card">
+                    <div className="staff-form-heading">
+                      <h3>Reset Password</h3>
+                      <p>
+                        Set a new password for {member.name}.
+                      </p>
+                    </div>
+
+                    <form
+                      className="staff-form"
+                      onSubmit={handlePasswordReset}
+                    >
+                      <div className="staff-form-group">
+                        <label htmlFor={`reset-password-${member.id}`}>
+                          New Password
+                        </label>
+
+                        <input
+                          id={`reset-password-${member.id}`}
+                          type="password"
+                          placeholder="Enter new password"
+                          value={newPassword}
+                          onChange={e => setNewPassword(e.target.value)}
+                          required
+                          minLength={12}
+                          autoComplete="new-password"
+                        />
+
+                        <small>
+                          Password must contain at least 12 characters.
+                        </small>
+                      </div>
+
+                      <button
+                        type="submit"
+                        className="staff-submit-button"
+                        disabled={resetting}
+                      >
+                        {resetting ? 'Resetting...' : 'Save New Password'}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setResettingStaff(null)
+                          setNewPassword('')
+                          setError('')
+                        }}
+                        disabled={resetting}
+                      >
+                        Cancel
+                      </button>
+                    </form>
+                  </div>
+                )}
               </div>
             ))}
           </div>

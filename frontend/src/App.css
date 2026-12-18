@@ -1986,3 +1986,210 @@ td:first-child {
   -webkit-text-fill-color: #172033 !important;
   transition: background-color 9999s ease-in-out 0s;
 }
+
+/* ==========================================
+   STAFF PASSWORD RESET - PROFESSIONAL LAYOUT
+   ========================================== */
+
+/* Staff card layout */
+.staff-member-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  min-width: 0;
+}
+
+.staff-member-details {
+  flex: 1 1 240px;
+  min-width: 220px;
+}
+
+.staff-member-details h4 {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.staff-member-details p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Staff action buttons */
+.staff-member-actions {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.staff-member-actions button {
+  min-height: 38px;
+  white-space: nowrap;
+}
+
+/* Password reset panel */
+.staff-member-card > .staff-form-card {
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 4px 0 0;
+  padding: 24px 26px;
+  border: 1px solid #e3eaf4;
+  border-radius: 12px;
+  background: #fbfcff;
+  box-shadow: none;
+}
+
+.staff-member-card > .staff-form-card .staff-form-heading {
+  margin-bottom: 18px;
+}
+
+.staff-member-card > .staff-form-card .staff-form-heading h3 {
+  color: #263b5a;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.staff-member-card > .staff-form-card .staff-form-heading p {
+  color: #7b8798;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Password input */
+.staff-member-card > .staff-form-card label {
+  display: block;
+  margin: 0 0 8px;
+  color: #405573;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.staff-member-card > .staff-form-card input[type="password"],
+.staff-member-card > .staff-form-card input[type="text"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1px solid #d6deea;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #172033;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  outline: none;
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.staff-member-card > .staff-form-card input[type="password"]:focus,
+.staff-member-card > .staff-form-card input[type="text"]:focus {
+  border-color: #4385e8;
+  box-shadow: 0 0 0 3px rgba(67, 133, 232, 0.12);
+}
+
+.staff-member-card > .staff-form-card input::placeholder {
+  color: #9aa5b5;
+  opacity: 1;
+}
+
+/* Password reset buttons */
+.staff-member-card > .staff-form-card button {
+  min-height: 40px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.staff-member-card > .staff-form-card button[type="submit"] {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.staff-member-card > .staff-form-card button[type="submit"]:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.staff-member-card > .staff-form-card button[type="button"] {
+  background: #edf1f7;
+  color: #475569;
+}
+
+.staff-member-card > .staff-form-card button[type="button"]:hover {
+  background: #e2e8f0;
+}
+
+.staff-member-card > .staff-form-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Success and error messages */
+.staff-member-card > .staff-form-card .staff-success,
+.staff-member-card > .staff-form-card .login-error {
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+  .staff-member-card {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 15px;
+    padding: 18px;
+  }
+
+  .staff-member-details {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .staff-member-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .staff-member-actions button {
+    flex: 1 1 auto;
+  }
+
+  .staff-member-card > .staff-form-card {
+    flex: 1 1 auto;
+    width: 100%;
+    padding: 19px;
+  }
+}
+
+@media (max-width: 420px) {
+  .staff-member-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .staff-member-actions button {
+    width: 100%;
+  }
+
+  .staff-member-card > .staff-form-card button {
+    width: 100%;
+  }
+}
