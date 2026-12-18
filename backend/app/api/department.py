@@ -232,6 +232,48 @@ def update_department_staff(
     return staff_member
 
 
+# RESET DEPARTMENT STAFF PASSWORD (ADMIN ONLY)
+@router.patch("/staff/{staff_id}/password")
+def reset_department_staff_password(
+    staff_id: int,
+    password_data: dict,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only administrators can reset staff passwords"
+        )
+
+    staff_member = db.query(User).filter(
+        User.id == staff_id,
+        User.role == "department_staff"
+    ).first()
+
+    if not staff_member:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Department staff not found"
+        )
+
+    new_password = password_data.get("new_password", "")
+
+    if not isinstance(new_password, str) or len(new_password) < 12:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Password must contain at least 12 characters"
+        )
+
+    staff_member.hashed_password = hash_password(new_password)
+
+    db.commit()
+
+    return {
+        "message": "Department staff password reset successfully"
+    }
+
+
 # ACTIVATE / DEACTIVATE DEPARTMENT STAFF (ADMIN ONLY)
 @router.patch("/staff/{staff_id}/status", response_model=UserResponse)
 def update_department_staff_status(
