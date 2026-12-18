@@ -10,6 +10,9 @@ from app.api.department import router as departments_router
 from app.api.issues import router as issues_router
 from app.api.auth import router as auth_router
 
+from app.core.database import Base, engine
+from app.models import User, Issue, Department, StatusHistory
+
 load_dotenv()
 
 origins = [
@@ -34,6 +37,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.on_event("startup")
+def create_database_tables():
+    Base.metadata.create_all(bind=engine)
 
 app.include_router(issues_router)
 app.include_router(auth_router)
