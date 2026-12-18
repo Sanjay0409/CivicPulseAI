@@ -22,6 +22,25 @@ export async function loginUser(email, password) {
   return data
 }
 
+// Register a new citizen
+export async function registerUser(name, email, password) {
+  const response = await fetch(`${API_BASE_URL}/auth/register`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ name, email, password }),
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(data.detail || 'Registration failed')
+  }
+
+  return data
+}
+
 // Get issues
 export async function getIssues(token, role) {
   const endpoint = role === 'citizen' ? '/issues/my' : '/issues/'

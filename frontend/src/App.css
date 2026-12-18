@@ -2193,3 +2193,36 @@ td:first-child {
     width: 100%;
   }
 }
+
+
+.login-success {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.login-switch {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.login-switch-button {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  width: auto !important;
+  color: #2563eb !important;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.login-switch-button:hover {
+  text-decoration: underline;
+}
