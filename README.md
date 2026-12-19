@@ -1,85 +1,153 @@
-﻿# CivicPulse AI
+﻿# 🏙️ CivicPulse AI
 
 ### An Intelligent, AI-Powered Civic Infrastructure Monitoring and Resolution Platform
 
-CivicPulse AI is a smart civic infrastructure management platform that enables citizens to report public infrastructure problems while helping government departments efficiently prioritize, assign, monitor, and resolve complaints.
+**CivicPulse AI** is a full-stack, AI-powered civic infrastructure management platform designed to streamline how citizens report public infrastructure problems and how government departments manage and resolve them.
 
-The platform combines **Full-Stack Development, Machine Learning, and Geographic Visualization** to improve civic issue management and support smarter cities.
+The platform combines **Full-Stack Development, Machine Learning, and Geographic Visualization** to make civic complaint management more efficient, transparent, and accessible.
+
+🌐 **Live Application:** https://civicpulse-ai-azure.vercel.app/
+
+📂 **GitHub Repository:** https://github.com/Sanjay0409/CivicPulseAI
 
 ---
 
-## Project Overview
+## 📌 Project Overview
 
-CivicPulse AI provides a centralized platform where citizens can report civic problems such as damaged roads, garbage accumulation, water leakage, streetlight failures, and drainage issues.
+CivicPulse AI provides a centralized digital platform where citizens can register, report civic infrastructure problems, and track the progress of their complaints.
 
-The system automatically predicts complaint priority using a Machine Learning model, assigns complaints to the appropriate government department, and enables administrators and department staff to manage and track the resolution process.
+Citizens can report issues such as:
 
-## Key Features
+- Damaged roads and potholes
+- Garbage accumulation
+- Water leakage
+- Streetlight failures
+- Drainage problems
+- Other public infrastructure issues
 
-- **Citizen Complaint Reporting:** Submit civic complaints with descriptions, categories, and geographical locations.
-- **ML-Based Priority Prediction:** Automatically classify complaints into Critical, High, Medium, and Low priority levels.
-- **Automatic Department Assignment:** Route complaints to the appropriate civic department based on their category.
-- **Role-Based Authentication:** Separate access for citizens, administrators, and department staff.
-- **Complaint Management:** View, monitor, and manage reported complaints.
-- **Status Tracking:** Track complaints through Reported → Assigned → In Progress → Resolved → Closed.
-- **Status History:** Maintain a record of status changes, timestamps, and remarks.
-- **Interactive Complaint Map:** Visualize reported complaints across Hyderabad using geographical coordinates.
-- **Analytics Dashboard:** Monitor complaint statistics, categories, priorities, departments, and resolution progress.
-- **Department Staff Management:** Allow administrators to create department staff accounts.
-- **Access Control:** Restrict complaint visibility and status updates according to user roles and department assignments.
+The platform uses a Machine Learning model to predict complaint priority and automatically routes complaints to the appropriate government department.
 
-## Technology Stack
+Administrators can review complaints, manage department staff, and monitor resolution progress, while department staff can manage complaints assigned to their respective departments.
+
+The entire application is deployed using cloud hosting services and connected to a cloud PostgreSQL database.
+
+## ✨ Key Features
+
+### 👤 Citizen Features
+- Citizen registration and secure login.
+- Submit civic complaints with descriptions, categories, and geographical locations.
+- AI-powered complaint priority prediction.
+- Track personal complaints and their current status.
+- View complaint history, timestamps, and resolution remarks.
+
+### 🛡️ Administrator Features
+- Centralized complaint management dashboard.
+- Review and assign complaints to appropriate departments.
+- Manage department staff accounts.
+- Edit staff information and reset staff passwords.
+- Monitor complaint statistics and resolution analytics.
+- Verify resolved complaints and officially close them.
+- View reported complaints on an interactive map.
+
+### 🏢 Department Staff Features
+- Secure department-specific login.
+- View complaints assigned to their department.
+- Update complaint progress.
+- Move complaints through the resolution workflow.
+- Add remarks describing the work performed.
+
+### 🤖 AI and Machine Learning Features
+- Automatic complaint priority prediction.
+- TF-IDF text feature extraction.
+- Logistic Regression classification.
+- Four priority levels: Critical, High, Medium, and Low.
+- Automatic department routing based on complaint category.
+
+### 🗺️ Geographic Visualization
+- Interactive complaint map.
+- Display complaint locations using geographical coordinates.
+- Visualize civic infrastructure issues across Hyderabad.
+
+### 📊 Analytics
+- Complaint statistics and status distribution.
+- Category-wise complaint analysis.
+- Priority-wise complaint monitoring.
+- Department-level complaint tracking.
+- Resolution progress and average resolution time.
+
+---
+
+## 🛠️ Technology Stack
 
 | Area | Technologies |
 |---|---|
 | Frontend | React.js, Vite, JavaScript, CSS |
 | Backend | Python, FastAPI |
-| Database | PostgreSQL |
+| Database | PostgreSQL, Neon |
 | ORM | SQLAlchemy |
-| Machine Learning | Scikit-learn, TF-IDF, Logistic Regression |
+| Machine Learning | Scikit-learn |
+| Text Processing | TF-IDF Vectorizer |
+| ML Algorithm | Logistic Regression |
 | Data Processing | Pandas |
 | Model Persistence | Joblib |
 | Authentication | JWT, Password Hashing |
 | Maps | React Leaflet, OpenStreetMap |
-| API Testing | Swagger UI |
+| API Documentation | Swagger UI |
 | Version Control | Git, GitHub |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
+| Database Hosting | Neon PostgreSQL |
 
-## Machine Learning Implementation
+---
 
-CivicPulse AI uses a Machine Learning pipeline to predict the priority of civic complaints.
+## 🤖 Machine Learning Implementation
+
+CivicPulse AI uses a Machine Learning pipeline to predict the priority of reported civic complaints.
 
 ### Model Pipeline
 
 1. Collect the complaint title, description, and category.
-2. Combine the text into a single input.
+2. Combine the complaint information into a text input.
 3. Convert the text into numerical features using TF-IDF vectorization.
-4. Predict the complaint priority using Logistic Regression.
-5. Return one of four priority levels: Critical, High, Medium, or Low.
+4. Pass the extracted features to a Logistic Regression classifier.
+5. Predict the complaint priority.
+6. Return one of four priority levels: Critical, High, Medium, or Low.
 
 ### Model Details
 
 - TF-IDF Vectorizer
-- Logistic Regression
+- Logistic Regression Classifier
 - Scikit-learn Pipeline
 - Joblib Model Serialization
 
-The initial training dataset contains **300 examples across six civic complaint categories**.
+### Training Dataset
 
-*Note: The initial dataset is synthetic, and the model's evaluation results are experimental. Further validation using real-world civic complaint data is required before production deployment.*
+The initial training dataset contains **300 synthetic examples across six civic complaint categories**.
 
-## Complaint Categories
+**Important:** The current model is an experimental implementation trained on synthetic data. Its predictions require further validation using real-world civic complaint datasets before being relied upon in actual municipal operations.
 
-- Road Damage
-- Garbage
-- Water Leakage
-- Streetlight
-- Drainage
-- Other
+---
 
-## Complaint Resolution Workflow
+## 📂 Complaint Categories
+
+| Category | Examples |
+|---|---|
+| Road Damage | Potholes, damaged roads |
+| Garbage | Overflowing bins, waste accumulation |
+| Water Leakage | Pipeline leaks, water wastage |
+| Streetlight | Non-functional streetlights |
+| Drainage | Blocked drains, waterlogging |
+| Other | Other civic infrastructure problems |
+
+## 🔄 Complaint Resolution Workflow
+
+Complaints follow a structured resolution lifecycle:
 
 ```text
-Citizen Reports an Issue
+Citizen Registers / Logs In
+          |
+          v
+Citizen Reports a Civic Issue
           |
           v
 ML-Based Priority Prediction
@@ -88,27 +156,44 @@ ML-Based Priority Prediction
 Automatic Department Assignment
           |
           v
-Admin Reviews and Assigns
+Admin Reviews and Assigns Complaint
           |
           v
-Department Staff Starts Work
+Department Staff Starts Working
           |
           v
-Complaint Marked Resolved
+Complaint Marked as Resolved
           |
           v
-Admin Verifies and Closes
+Admin Verifies Resolution
+          |
+          v
+Complaint Officially Closed
 ```
 
-## User Roles
+### Complaint Status Lifecycle
+
+`Reported → Assigned → In Progress → Resolved → Closed`
+
+Each status update maintains a history containing timestamps and remarks, providing transparency throughout the resolution process.
+
+---
+
+## 👥 User Roles and Access Control
+
+CivicPulse AI implements role-based access control with three user roles.
 
 | Role | Responsibilities |
 |---|---|
-| Citizen | Submit complaints and track personal complaints |
-| Administrator | Manage complaints, review assignments, manage staff, and close resolved complaints |
-| Department Staff | View department-specific complaints and update progress |
+| Citizen | Register, report complaints, and track personal complaints |
+| Administrator | Manage complaints, assign departments, manage staff, monitor analytics, and close complaints |
+| Department Staff | View department-specific complaints and update their progress |
 
-## Project Structure
+Public registration is intended for citizens. Administrator and department staff accounts are managed through administrative processes rather than public self-registration.
+
+---
+
+## 🏗️ Project Structure
 
 ```text
 CivicPulseAI/
@@ -120,7 +205,6 @@ CivicPulseAI/
 │   │   ├── models/
 │   │   ├── schemas/
 │   │   ├── services/
-│   │   ├── __init__.py
 │   │   └── main.py
 │   │
 │   ├── ml/
@@ -129,7 +213,8 @@ CivicPulseAI/
 │   │   ├── predict_priority.py
 │   │   └── train_priority_model.py
 │   │
-│   └── .gitignore
+│   ├── requirements.txt
+│   └── seed_initial_data.py
 │
 ├── frontend/
 │   ├── public/
@@ -142,15 +227,9 @@ CivicPulseAI/
 │   │   ├── index.css
 │   │   └── main.jsx
 │   │
-│   ├── .gitignore
-│   ├── eslint.config.js
-│   ├── index.html
 │   ├── package.json
 │   ├── package-lock.json
 │   └── vite.config.js
-│
-├── docs/
-├── tests/
 │
 ├── screenshots/
 │   ├── analytics1.png
@@ -164,18 +243,18 @@ CivicPulseAI/
 │   └── report-issue.png
 │
 ├── .gitignore
-├── package.json
-├── package-lock.json
 └── README.md
 ```
 
-*Note: Environment files, virtual environments, dependency folders, and Python cache files are excluded from this representation.*
+*Note: Environment files, virtual environments, dependency folders, and Python cache files are excluded.*
 
-## Installation and Setup
+---
+
+## ⚙️ Installation and Local Setup
 
 ### Prerequisites
 
-Make sure the following tools are installed:
+Install the following:
 
 - Python 3.10 or higher
 - Node.js and npm
@@ -186,80 +265,143 @@ Make sure the following tools are installed:
 
 ```bash
 git clone https://github.com/Sanjay0409/CivicPulseAI.git
+
 cd CivicPulseAI
 ```
 
-### 2. Database Setup
+### 2. Database Configuration
 
-1. Open PostgreSQL using pgAdmin.
-2. Create a database named `civicpulse`.
-3. Configure the database connection in the backend `.env` file.
+Create a PostgreSQL database named `civicpulse`.
+
+Configure your database connection in the backend `.env` file.
 
 ### 3. Backend Setup
 
-Open a terminal in the project root directory and execute:
+Navigate to the backend directory:
 
 ```bash
 cd backend
+```
+
+Create a virtual environment:
+
+```bash
 python -m venv .venv
 ```
 
-Activate the virtual environment on Windows:
+Activate it on Windows:
 
 ```powershell
 .venv\Scripts\activate
 ```
 
-Install the Python dependencies required by the backend.
+Install the dependencies:
 
-Create a local `.env` file inside the `backend` directory and configure your database credentials and secret key.
+```bash
+pip install -r requirements.txt
+```
 
-Example configuration:
+Create a `.env` file inside the `backend` directory:
 
 ```env
 DATABASE_URL=postgresql://username:password@localhost:5432/civicpulse
-SECRET_KEY=your_own_secure_secret_key
+
+SECRET_KEY=your_secure_secret_key
+
+FRONTEND_URL=http://localhost:5173
 ```
 
-Replace the example values with your actual PostgreSQL credentials and a securely generated secret key.
+Replace the example values with your own database credentials and securely generated secret key.
 
-**Never upload your `.env` file or secret keys to GitHub.**
+**Never upload environment files, database credentials, or secret keys to GitHub.**
 
-Start the backend server:
+Start the backend:
 
 ```bash
 python -m uvicorn app.main:app --reload
 ```
 
-**Backend API:**
+Backend API:
 
 `http://127.0.0.1:8000`
 
-**Swagger API Documentation:**
+Swagger API Documentation:
 
 `http://127.0.0.1:8000/docs`
 
 ### 4. Frontend Setup
 
-Open a second terminal in the project root directory.
-
-Execute:
+Open a second terminal in the project root:
 
 ```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Create a `.env` file inside the frontend directory:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-**Frontend Application:**
+Frontend Application:
 
 `http://localhost:5173`
 
 ---
 
-## Application Screenshots
+## ☁️ Cloud Deployment Architecture
 
-The following screenshots demonstrate the main features and interfaces of CivicPulse AI.
+CivicPulse AI is deployed using cloud infrastructure.
+
+| Component | Hosting Service |
+|---|---|
+| React Frontend | Vercel |
+| FastAPI Backend | Render |
+| PostgreSQL Database | Neon |
+
+### Deployment Flow
+
+```text
+        Citizens / Administrators / Staff
+                       |
+                       v
+              Vercel - React Frontend
+                       |
+                       v
+              Render - FastAPI Backend
+                       |
+                       v
+                Neon PostgreSQL
+                       |
+                       v
+              Application Data
+```
+
+### Live Links
+
+- **Live Application:** https://civicpulse-ai-azure.vercel.app/
+- **Backend Health Check:** https://civicpulse-ai-backend-v122.onrender.com/health
+- **API Documentation:** https://civicpulse-ai-backend-v122.onrender.com/docs
+
+*Note: The free Render backend service may enter an idle state after inactivity and take some time to respond to the first request.*
+
+---
+
+## 📸 Application Screenshots
+
+The following screenshots demonstrate the main interfaces and functionality of CivicPulse AI.
 
 ### 1. Login Page
 
@@ -301,31 +443,49 @@ The following screenshots demonstrate the main features and interfaces of CivicP
 
 ---
 
-## Future Enhancements
+## 🚀 Future Enhancements
 
-- Integration with AI APIs for advanced complaint analysis.
-- Expansion of the training dataset using real-world civic complaint data.
-- Improved Machine Learning model evaluation and validation.
+- Integration of advanced AI APIs for complaint analysis.
+- Training and validation using real-world civic complaint datasets.
+- Improved Machine Learning evaluation and model performance.
 - Email and SMS notifications for complaint updates.
-- Image-based civic issue detection.
-- Cloud deployment and production monitoring.
-- Live complaint tracking and authority notifications.
+- Image-based civic infrastructure issue detection.
+- Advanced geospatial analytics.
+- Production monitoring and performance optimization.
+- Integration with real municipal complaint management systems.
 
-## Project Status
+---
 
-**Core application implemented and locally tested.**
+## 📌 Project Status
 
-The project currently includes the backend API, PostgreSQL database integration, Machine Learning-based priority prediction, role-based access control, and React frontend.
+**Status: Successfully Implemented and Deployed**
 
-Further testing, documentation improvements, and deployment preparation are ongoing.
+CivicPulse AI currently includes:
 
-## Author
+- Full-stack web application.
+- Citizen registration and authentication.
+- Role-based access for citizens, administrators, and department staff.
+- AI-based complaint priority prediction.
+- Automatic department assignment.
+- End-to-end complaint resolution workflow.
+- Department staff management.
+- Complaint history and remarks.
+- Analytics dashboard.
+- Interactive complaint map.
+- Cloud PostgreSQL database integration.
+- Live deployment using Vercel and Render.
+
+The application has been tested locally and on the live deployment, including citizen registration, complaint submission, department processing, status updates, and complaint closure.
+
+---
+
+## 👨‍💻 Author
 
 **Sanjay**
 
 B.Tech Student | Full Stack Development
 
-GitHub: [Sanjay0409](https://github.com/Sanjay0409)
+GitHub: https://github.com/Sanjay0409
 
 ---
 
