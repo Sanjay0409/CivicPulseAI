@@ -1,0 +1,14 @@
+
+title,description,category,priority
+Exposed live electrical cable near school,An exposed live electrical cable is hanging near a school entrance and poses an immediate electrocution risk to children and pedestrians.,streetlight,critical
+Sparking streetlight junction box,An electrical junction box attached to a streetlight is sparking and producing smoke near a busy public walkway.,streetlight,critical
+Fallen electric pole after storm,A streetlight pole has fallen onto a pedestrian pathway with electrical wires exposed and creating an immediate danger.,streetlight,critical
+Live wire touching flooded road,A damaged streetlight cable is in contact with standing water on a public road creating a serious electrocution hazard.,streetlight,critical
+Burning streetlight electrical panel,An electrical control panel supplying public streetlights is burning and releasing smoke near residential buildings.,streetlight,critical
+Multiple exposed wires on public road,Several damaged electrical wires are hanging at low height over a busy public road and could seriously injure pedestrians.,streetlight,critical
+Routine silt removal from drain,A thin layer of silt is present inside a roadside drain but water flows normally and there is no blockage or flooding.,drainage,low
+Small dry leaves beside drain,A few dry leaves have collected beside a functioning drainage opening without restricting water flow.,drainage,low
+Minor dust inside drainage channel,A small amount of dust is present inside a clear drainage channel and requires only routine cleaning.,drainage,low
+Cosmetic stain on drain cover,A minor surface stain is visible on an intact drain cover and does not affect drainage or pedestrian safety.,drainage,low
+Small twig near open gutter,A small twig is lying beside a roadside gutter without obstructing the drainage channel or causing water accumulation.,drainage,low
+Routine cleaning of clear drain,A public drain requires routine cleaning despite having normal water flow and no signs of blockage or overflow.,drainage,low
