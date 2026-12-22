@@ -1,0 +1,119 @@
+title,description,category,priority
+Live electrical cable fallen across road,A fallen electrical cable is exposed across a busy public road and creates an immediate electrocution risk.,streetlight,critical
+Streetlight transformer sparking near homes,A streetlight transformer is producing sparks and smoke beside occupied residential buildings.,streetlight,critical
+Electrical control panel burning in public area,A public lighting control panel is burning and smoke is spreading near pedestrians.,streetlight,critical
+Exposed live wires hanging above footpath,Damaged streetlight wiring with exposed live conductors is hanging at pedestrian height.,streetlight,critical
+Streetlight pole collapsed onto moving traffic,A heavy streetlight pole has collapsed across an active traffic lane and created a serious collision hazard.,streetlight,critical
+Major road collapse near busy junction,A large section of road has collapsed near a busy junction exposing a deep underground void.,road_damage,critical
+Bridge approach road washed away,Heavy flooding has washed away the bridge approach and left a dangerous drop for approaching vehicles.,road_damage,critical
+Deep unprotected excavation on main road,A deep excavation has been left open on a busy road without barriers or warning signs.,road_damage,critical
+Large sinkhole developing in carriageway,A rapidly expanding sinkhole has opened in the middle of a heavily used public road.,road_damage,critical
+Road retaining wall collapsing onto traffic,A damaged retaining wall beside the road is collapsing and debris is falling into moving traffic.,road_damage,critical
+Major water pipeline burst near buildings,A large water pipeline has burst and high pressure water is flooding nearby buildings and roads.,water_leakage,critical
+Water main rupture undermining road,A major underground water main has ruptured and water is rapidly undermining the road surface.,water_leakage,critical
+Contaminated water entering public supply,A damaged supply pipe is allowing sewage-contaminated water to enter the public drinking water network.,water_leakage,critical
+Water tank structure showing imminent failure,A public water storage structure has developed major cracks and is visibly at risk of collapse.,water_leakage,critical
+Flooding from burst pipeline near electrical equipment,A major water leak is flooding a public area containing exposed electrical infrastructure.,water_leakage,critical
+Drain overflow flooding occupied buildings,A severely blocked public drain is causing rapidly rising sewage water to enter occupied buildings.,drainage,critical
+Open manhole causing immediate traffic danger,A missing manhole cover has exposed a deep opening in a busy road and vehicles are at risk of falling in.,drainage,critical
+Sewage flooding near public hospital,Raw sewage is rapidly flooding the entrance and access route of a public hospital.,drainage,critical
+Major storm drain collapse in residential area,A large storm drain has collapsed and created a deep opening beside occupied homes.,drainage,critical
+Floodwater trapping pedestrians in underpass,A drainage failure has caused rapidly rising floodwater to trap pedestrians inside a public underpass.,drainage,critical
+Fire spreading through public waste collection site,A major fire has broken out at a public waste collection site and is spreading toward nearby buildings.,garbage,critical
+Chemical waste leaking from dumped containers,Unknown industrial chemicals are leaking from abandoned containers in an accessible public area.,garbage,critical
+Medical waste scattered across public walkway,Discarded medical waste including used sharps is scattered across a busy public pedestrian route.,garbage,critical
+Burning waste producing heavy toxic smoke,A large waste pile is burning and producing dense smoke near occupied residential buildings.,garbage,critical
+Hazardous waste leaking near water supply,Containers of hazardous waste have ruptured beside a public water supply facility.,garbage,critical
+Large tree collapsing onto public walkway,A large tree has split and is actively collapsing across a crowded public walkway.,other,critical
+Public building facade falling onto pavement,Large sections of a public building facade are falling onto a busy pedestrian pavement.,other,critical
+Public staircase structurally collapsing,A public staircase has suffered major structural failure and sections are collapsing while people are nearby.,other,critical
+Unsecured heavy structure falling over public area,A large unstable public structure is leaning over a crowded public area and appears close to collapse.,other,critical
+Streetlights failed along busy market road,Most streetlights along a busy market road have stopped working and pedestrians face poor visibility after dark.,streetlight,high
+Multiple streetlight poles damaged by storm,Several streetlight poles have been damaged by a storm and require urgent inspection before they deteriorate further.,streetlight,high
+Lighting failure near school crossing,Streetlights near a school crossing are not working and children and commuters have poor visibility during evening hours.,streetlight,high
+Repeated electrical faults across public lamps,Several public streetlights repeatedly lose power and the affected road remains poorly illuminated.,streetlight,high
+Damaged streetlight pole leaning toward road,A streetlight pole is badly damaged and leaning toward the roadside but has not yet collapsed.,streetlight,high
+Wide pothole disrupting main road traffic,A wide and deep pothole is forcing vehicles to swerve and disrupting traffic on a main road.,road_damage,high
+Several potholes along public bus route,Multiple large potholes have developed along a busy bus route and are affecting safe vehicle movement.,road_damage,high
+Road surface badly damaged near hospital,Severe road surface damage near a hospital entrance is slowing ambulances and other vehicles.,road_damage,high
+Road shoulder erosion beside active lane,Heavy erosion has damaged the road shoulder and left the edge unsafe for passing vehicles.,road_damage,high
+Large broken road section near school,An extended section of road near a school is badly broken and creating difficulty for buses and pedestrians.,road_damage,high
+Major water leak affecting several houses,A continuous water leak from a public supply connection is reducing water availability for several nearby houses.,water_leakage,high
+Water pipeline joint failure on main street,A damaged pipeline joint is releasing a steady flow of water onto a busy street and needs urgent repair.,water_leakage,high
+Repeated water supply leakage in neighbourhood,Several supply connections in the neighbourhood have developed recurring leaks and are wasting substantial water.,water_leakage,high
+Water leakage weakening roadside pavement,A continuous leak is saturating the soil beneath a roadside pavement and causing visible surface damage.,water_leakage,high
+Public water valve damaged and leaking,A damaged public water valve cannot be shut properly and is releasing a significant amount of water.,water_leakage,high
+Drain blockage flooding residential lane,A blocked public drain is causing substantial water accumulation across a residential lane during rainfall.,drainage,high
+Storm drain overflow near public buildings,A storm drain is overflowing and flooding access areas around nearby public buildings.,drainage,high
+Sewage leakage spreading along main street,A damaged sewage drain is releasing wastewater across a busy street and creating an unhygienic environment.,drainage,high
+Large drainage blockage near school,A major drainage blockage near a school is causing persistent water accumulation and restricting pedestrian access.,drainage,high
+Damaged drain cover along pedestrian route,Several drain covers are broken along a busy pedestrian route and require prompt replacement.,drainage,high
+Garbage collection missed repeatedly at market,Repeated missed waste collection has caused overflowing bins and substantial waste accumulation near a public market.,garbage,high
+Large waste pile blocking residential access,A large uncollected waste pile is blocking part of a residential access road and attracting pests.,garbage,high
+Overflowing community waste collection point,A community waste collection point has overflowed after several days without collection and needs urgent clearance.,garbage,high
+Garbage accumulation near public food market,Substantial mixed waste has accumulated beside a public food market and is creating sanitation concerns.,garbage,high
+Multiple public bins overflowing in busy area,Several public waste bins are overflowing in a crowded commercial area and waste is spreading onto the pavement.,garbage,high
+Public staircase with several loose steps,Several steps on a public staircase are loose and create a significant fall risk for visitors.,other,high
+Damaged pedestrian railing beside busy road,A long section of pedestrian safety railing beside a busy road is damaged and no longer provides adequate protection.,other,high
+Large broken tree branch hanging over walkway,A heavy tree branch is badly damaged and hanging above a frequently used public walkway.,other,high
+Public building entrance partially obstructed,Structural debris has partially obstructed the entrance of a public building and requires prompt clearance.,other,high
+Single streetlight flickering intermittently,A single streetlight flickers occasionally but continues to provide some illumination.,streetlight,medium
+Streetlight lamp misaligned over pavement,A working streetlight is misaligned and leaves part of the pedestrian pavement poorly illuminated.,streetlight,medium
+One streetlight not working in residential lane,A single streetlight has stopped working on a residential lane while nearby lights remain functional.,streetlight,medium
+Damaged streetlight timer causing irregular operation,A streetlight timer is malfunctioning and causes the lamp to switch on and off at irregular times.,streetlight,medium
+Moderate lighting reduction from dusty lamp cover,A streetlight cover has accumulated dirt and the light output is noticeably reduced.,streetlight,medium
+Shallow pothole forming on side road,A shallow pothole has developed on a side road and needs routine repair before it expands.,road_damage,medium
+Small depression beside roadside drain,A small road depression has formed beside a drain but is not currently obstructing traffic.,road_damage,medium
+Uneven pavement near residential entrance,A section of residential pavement has become uneven and needs maintenance.,road_damage,medium
+Minor cracks spreading across road surface,Several small cracks are visible on a road surface and require preventive repair.,road_damage,medium
+Loose paving blocks on quiet street,Some paving blocks have become loose on a low traffic street and need replacement.,road_damage,medium
+Slow leak from public water connection,A public water connection has a slow leak that forms a small pool over several hours.,water_leakage,medium
+Intermittent dripping from pipeline joint,A pipeline joint occasionally drips water and requires maintenance.,water_leakage,medium
+Water meter connection leaking during supply,A water meter connection leaks briefly whenever the public water supply is turned on.,water_leakage,medium
+Small leak from roadside water valve,A roadside water valve has a minor leak that is not affecting nearby properties.,water_leakage,medium
+Damp patch caused by underground water leak,A small damp patch has appeared on the pavement due to a suspected underground water leak.,water_leakage,medium
+Small silt accumulation in public drain,A small amount of silt has accumulated in a public drain and needs routine cleaning.,drainage,medium
+Slow drainage after light rainfall,Water drains slowly from a residential lane after light rainfall but does not cause major flooding.,drainage,medium
+Minor blockage in roadside drain,Leaves and small debris have partially blocked a roadside drain and need removal.,drainage,medium
+Standing water near drain opening,A small amount of standing water remains near a drain opening after normal rainfall.,drainage,medium
+Damaged drain grille requiring maintenance,A drain grille is slightly bent and needs repair to maintain proper drainage.,drainage,medium
+Moderate debris near community hall,A moderate amount of mixed waste has accumulated near a community hall and requires collection.,garbage,medium
+Small pile of garden waste on roadside,A pile of garden clippings has been left beside a roadside bin and needs collection.,garbage,medium
+Occasional missed waste collection at street,A waste collection was missed once on a residential street and a few bags remain uncollected.,garbage,medium
+Public bin nearly full in neighbourhood park,A public waste bin is nearly full and needs emptying during the next collection round.,garbage,medium
+Scattered litter near bus shelter,Food wrappers and paper waste are scattered around a bus shelter and require cleaning.,garbage,medium
+Community notice board damaged,A community notice board has a damaged panel and needs routine maintenance.,other,medium
+Minor cracks in public bench,A few small cracks have appeared in a public park bench without affecting its stability.,other,medium
+Park pathway tiles becoming uneven,Several tiles on a park pathway have become uneven and need maintenance.,other,medium
+Small section of park fence damaged,A short section of park fencing is damaged but the surrounding boundary remains secure.,other,medium
+Public staircase handrail slightly loose,A handrail on a public staircase is slightly loose and requires maintenance.,other,medium
+Minor dirt on streetlight support arm,A small amount of dirt has accumulated on the support arm of a working streetlight.,streetlight,low
+Faded paint on streetlight pole,Paint on a functioning streetlight pole has faded slightly and needs cosmetic maintenance.,streetlight,low
+Small sticker residue on lighting pole,Old sticker residue remains on a streetlight pole without affecting its operation.,streetlight,low
+Minor surface rust on lamp bracket,A small patch of surface rust is visible on a stable streetlight bracket.,streetlight,low
+Dust accumulated on streetlight cover,A thin layer of dust has accumulated on a working streetlight cover and needs cleaning.,streetlight,low
+Faded road marking on quiet lane,A road marking on a quiet residential lane has faded slightly and needs repainting.,road_damage,low
+Minor paint damage on roadside curb,Small patches of paint have peeled from a roadside curb without affecting road safety.,road_damage,low
+Small surface scratch on road sign post,A road sign post has a minor surface scratch but remains stable and functional.,road_damage,low
+Minor wear on pavement edge,A small section of pavement edge shows surface wear without creating an obstruction.,road_damage,low
+Faded paint on public speed breaker,The paint on a functioning speed breaker has faded and needs routine repainting.,road_damage,low
+Minor mineral stain near water tap,A small mineral stain is visible around a public water tap that is not leaking.,water_leakage,low
+Dust on public water valve cover,A public water valve cover has accumulated dust and needs routine cleaning.,water_leakage,low
+Faded identification paint on pipeline,A pipeline identification marking has faded but the pipe is functioning normally.,water_leakage,low
+Minor discoloration around water meter,A water meter casing has minor discoloration without any visible leakage or damage.,water_leakage,low
+Small paint chip on public water tank,Paint has chipped from the exterior of a stable public water tank without affecting its operation.,water_leakage,low
+Dry leaves beside drain opening,A few dry leaves are lying beside a drain opening and do not obstruct water flow.,drainage,low
+Minor dirt on drain cover,A small amount of dirt has accumulated on a drain cover that remains intact and functional.,drainage,low
+Small twig near roadside gutter,A small twig is lying near a roadside gutter without blocking the drainage channel.,drainage,low
+Faded paint on storm drain cover,The paint on a secure storm drain cover has faded and needs cosmetic maintenance.,drainage,low
+Minor dust around drainage grille,Dust has accumulated around a clear drainage grille and requires routine cleaning.,drainage,low
+Few dry twigs beside park waste bin,A few dry twigs are lying beside a park waste bin and can be collected during routine cleaning.,garbage,low
+Small amount of litter near public bench,A few paper pieces are scattered near a public bench and need routine cleaning.,garbage,low
+Minor dirt around empty public bin,Some dirt has accumulated around an otherwise empty public waste bin.,garbage,low
+Small paper waste near bus stop,A few discarded paper pieces are lying near a bus stop and need collection.,garbage,low
+Light leaf litter on park pathway,A small amount of dry leaf litter is scattered along a park pathway and requires sweeping.,garbage,low
+Minor paint peeling on public bench,A small patch of paint has peeled from a stable public bench without affecting its use.,other,low
+Faded paint on park boundary post,Paint on a stable park boundary post has faded and needs cosmetic repainting.,other,low
+Small scratch on public information board,A public information board has a minor surface scratch but remains readable and functional.,other,low
+Dust on public seating area,A small amount of dust has accumulated on public seating and requires routine cleaning.,other,low
+Minor paint discoloration on park railing,A small patch of paint has discoloured on a stable park railing without affecting its strength.,other,low
