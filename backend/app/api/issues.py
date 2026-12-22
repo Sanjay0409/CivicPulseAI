@@ -31,6 +31,13 @@ def create_issue(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
+    # Only citizens can report civic issues
+    if current_user.role != "citizen":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only citizens are authorized to report civic issues"
+        )
+
     department_id = assign_department(
         issue_data.category,
         db
