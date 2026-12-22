@@ -1,15 +1,22 @@
 
-from app.core.security import hash_password
-from app.schemas.department import DepartmentStaffCreate
-from app.schemas.user import UserResponse, UserUpdate
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
+from app.core.security import hash_password
+
 from app.models.department import Department
 from app.models.user import User
-from app.schemas.department import DepartmentCreate, DepartmentResponse
+
+from app.schemas.department import (
+    DepartmentCreate,
+    DepartmentResponse,
+    DepartmentStaffCreate,
+    DepartmentStaffPasswordReset
+)
+from app.schemas.user import UserResponse, UserUpdate
+
 
 router = APIRouter(
     prefix="/departments",
@@ -236,7 +243,7 @@ def update_department_staff(
 @router.patch("/staff/{staff_id}/password")
 def reset_department_staff_password(
     staff_id: int,
-    password_data: dict,
+    password_data: DepartmentStaffPasswordReset,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
@@ -257,13 +264,7 @@ def reset_department_staff_password(
             detail="Department staff not found"
         )
 
-    new_password = password_data.get("new_password", "")
-
-    if not isinstance(new_password, str) or len(new_password) < 12:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="Password must contain at least 12 characters"
-        )
+    new_password = password_data.new_password
 
     staff_member.hashed_password = hash_password(new_password)
 
