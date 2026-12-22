@@ -126,6 +126,10 @@ The initial training dataset contains **300 synthetic examples across six civic 
 
 **Important:** The current model is an experimental implementation trained on synthetic data. Its predictions require further validation using real-world civic complaint datasets before being relied upon in actual municipal operations.
 
+### ML Evaluation Report
+
+Detailed model experiments, dataset comparisons, cross-validation results, and model limitations are documented in [ML Evaluation Report](backend/ml/ML_EVALUATION_REPORT.md).
+
 ---
 
 ## 📂 Complaint Categories
@@ -240,7 +244,11 @@ CivicPulseAI/
 │   ├── issue-details1.png
 │   ├── issue-details2.png
 │   ├── login.png
-│   └── report-issue.png
+│   ├── report-issue.png
+│   ├── citizen-dashboard.png
+│   ├── manage-staff.png
+│   ├── department-staff-dashboard.png
+│   └── all-issues.png
 │
 ├── .gitignore
 └── README.md
@@ -403,43 +411,36 @@ CivicPulse AI is deployed using cloud infrastructure.
 
 The following screenshots demonstrate the main interfaces and functionality of CivicPulse AI.
 
-### 1. Login Page
+### 1. Authentication
+![Login and Registration](screenshots/login.png)
 
-![Login Page](screenshots/login.png)
+### 2. Citizen Module
+![Citizen Dashboard](screenshots/citizen-dashboard.png)
 
-### 2. Admin Dashboard
-
-![Admin Dashboard](screenshots/dashboard.png)
-
-### 3. Citizen Complaint Reporting
-
-![Complaint Reporting](screenshots/report-issue.png)
-
-### 4. Issue Details
+![Citizen Report Issue](screenshots/report-issue.png)
 
 ![Issue Details](screenshots/issue-details1.png)
 
-### 5. Complaint Status History
+![Complaint Status History](screenshots/issue-details2.png)
 
-![Status History](screenshots/issue-details2.png)
+### 3. Administrator Module
+![Admin Dashboard](screenshots/dashboard.png)
 
-### 6. Government Departments
+![All Issues](screenshots/all-issues.png)
 
-![Government Departments](screenshots/departments.png)
+![Manage Department Staff](screenshots/manage-staff.png)
 
-### 7. Analytics Dashboard
+![Departments](screenshots/departments.png)
 
-**Analytics Overview**
-
+### 4. Analytics and Geographic Monitoring
 ![Analytics Overview](screenshots/analytics1.png)
-
-**Analytics Details**
 
 ![Analytics Details](screenshots/analytics2.png)
 
-### 8. Interactive Complaint Map
-
 ![Interactive Complaint Map](screenshots/complaint-map.png)
+
+### 5. Department Staff Module
+![Department Staff Dashboard](screenshots/department-staff-dashboard.png)
 
 ---
 
