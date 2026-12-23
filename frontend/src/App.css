@@ -3637,3 +3637,81 @@ html[data-theme="dark"] * {
   width: 20px;
   height: 20px;
 }
+
+/* Complaint photo in Issue Details */
+.issue-photo-container {
+  margin-top: 16px;
+}
+
+.issue-detail-photo {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  max-height: 450px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: zoom-in;
+}
+
+.issue-photo-container p {
+  margin-top: 10px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Photo upload field */
+.issue-image-section input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.issue-image-section input[type="file"]::file-selector-button {
+  padding: 8px 15px;
+  margin-right: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.issue-image-section input[type="file"]::file-selector-button:hover {
+  background: #1d4ed8;
+}
+
+/* Remove Photo button */
+.remove-image-button {
+  padding: 9px 16px;
+  margin-top: 10px;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.remove-image-button:hover {
+  background: #ffe4e6;
+}
+
+/* Align Remove Photo button below the preview */
+.issue-image-section .remove-image-button {
+  display: block;
+  width: fit-content;
+  margin: 12px 0 0 0;
+  position: static;
+  float: none;
+  align-self: flex-start;
+}

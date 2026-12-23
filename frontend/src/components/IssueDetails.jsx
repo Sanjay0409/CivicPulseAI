@@ -162,6 +162,35 @@ function IssueDetails({ issueId, token, user, onBack }) {
         </div>
       </section>
 
+      {/* Complaint Photo */}
+      {issue.image_url && (
+        <section className="content-card">
+          <div className="section-heading">
+            <div>
+              <h2>Complaint Photo</h2>
+              <p>Photographic evidence submitted with this complaint.</p>
+            </div>
+          </div>
+
+          <div className="issue-photo-container">
+            <a
+              href={issue.image_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open complaint photo in a new tab"
+            >
+              <img
+                src={issue.image_url}
+                alt={`Photo evidence for complaint ${issue.id}: ${issue.title}`}
+                className="issue-detail-photo"
+                loading="lazy"
+              />
+            </a>
+            <p>Click the photo to view its full size.</p>
+          </div>
+        </section>
+      )}
+
       {(user.role === 'admin' || user.role === 'department_staff') && (
         <IssueStatusUpdate
           issue={issue}

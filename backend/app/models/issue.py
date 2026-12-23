@@ -1,4 +1,3 @@
-
 from sqlalchemy import Column, Integer, String, Text, DateTime, ForeignKey, Float
 from sqlalchemy.sql import func
 
@@ -18,14 +17,16 @@ class Issue(Base):
     latitude = Column(Float, nullable=True)
     longitude = Column(Float, nullable=True)
 
+    image_url = Column(String(500), nullable=True)
+
     status = Column(String(30), default="reported")
 
     priority = Column(
-    String(20),
-    nullable=False,
-    default="medium",
-    server_default="medium"
-)
+        String(20),
+        nullable=False,
+        default="medium",
+        server_default="medium"
+    )
 
     reported_by = Column(Integer, ForeignKey("users.id"), nullable=False)
     department_id = Column(Integer, ForeignKey("departments.id"), nullable=True)

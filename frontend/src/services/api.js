@@ -140,6 +140,28 @@ export async function getDepartments(token) {
   return data
 }
 
+// Upload a complaint image
+export async function uploadIssueImage(imageFile, token) {
+  const formData = new FormData()
+  formData.append('file', imageFile)
+
+  const response = await fetch(`${API_BASE_URL}/issues/upload-image`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    body: formData,
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(data.detail || 'Failed to upload issue image')
+  }
+
+  return data.image_url
+}
+
 // Create a new civic issue
 export async function createIssue(issueData, token) {
   const response = await fetch(`${API_BASE_URL}/issues/`, {

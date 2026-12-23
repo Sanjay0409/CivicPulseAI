@@ -1,4 +1,3 @@
-
 from pydantic import BaseModel, Field, field_validator, model_validator
 from datetime import datetime
 from typing import Optional
@@ -14,7 +13,6 @@ VALID_CATEGORIES = {
 }
 
 
-# Schema for submitting a new civic issue
 class IssueCreate(BaseModel):
     title: str = Field(min_length=5, max_length=150)
     description: str = Field(min_length=10, max_length=2000)
@@ -22,6 +20,7 @@ class IssueCreate(BaseModel):
     location: str = Field(min_length=3, max_length=200)
     latitude: Optional[float] = Field(default=None, ge=-90, le=90)
     longitude: Optional[float] = Field(default=None, ge=-180, le=180)
+    image_url: Optional[str] = Field(default=None, max_length=500)
 
     @field_validator("title", "description", "location")
     @classmethod
@@ -48,7 +47,6 @@ class IssueCreate(BaseModel):
         return self
 
 
-# Schema for returning issue details
 class IssueResponse(BaseModel):
     id: int
     title: str
@@ -57,6 +55,7 @@ class IssueResponse(BaseModel):
     location: str
     latitude: Optional[float] = None
     longitude: Optional[float] = None
+    image_url: Optional[str] = None
     status: str
     priority: str
     reported_by: int

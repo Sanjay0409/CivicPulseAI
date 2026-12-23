@@ -1,5 +1,19 @@
 
-from fastapi import APIRouter, Depends, HTTPException, status
+import os
+import logging
+from io import BytesIO
+
+import cloudinary
+import cloudinary.uploader
+
+from fastapi import (
+    APIRouter,
+    Depends,
+    HTTPException,
+    status,
+    UploadFile,
+    File
+)
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -14,10 +28,97 @@ from app.services.issue_assignment import assign_department
 from ml.predict_priority import predict_priority
 
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter(
     prefix="/issues",
     tags=["Civic Issues"]
 )
+
+
+# UPLOAD ISSUE IMAGE TO CLOUDINARY
+@router.post("/upload-image")
+async def upload_issue_image(
+    file: UploadFile = File(...),
+    current_user: User = Depends(get_current_user)
+):
+    # Only citizens can upload complaint images
+    if current_user.role != "citizen":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only citizens can upload issue images"
+        )
+
+    allowed_types = {
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    }
+
+    if file.content_type not in allowed_types:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Only JPEG, PNG and WebP images are allowed"
+        )
+
+    max_size = 5 * 1024 * 1024
+
+    try:
+        image_data = await file.read(max_size + 1)
+
+        if not image_data:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="The uploaded image is empty"
+            )
+
+        if len(image_data) > max_size:
+            raise HTTPException(
+                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                detail="Image size must not exceed 5 MB"
+            )
+
+        cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME")
+        api_key = os.getenv("CLOUDINARY_API_KEY")
+        api_secret = os.getenv("CLOUDINARY_API_SECRET")
+
+        if not all([cloud_name, api_key, api_secret]):
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Image storage is not configured"
+            )
+
+        cloudinary.config(
+            cloud_name=cloud_name,
+            api_key=api_key,
+            api_secret=api_secret,
+            secure=True
+        )
+
+        result = cloudinary.uploader.upload(
+            BytesIO(image_data),
+            folder="civicpulse/issues",
+            resource_type="image",
+            allowed_formats=["jpg", "jpeg", "png", "webp"]
+        )
+
+        return {
+            "image_url": result["secure_url"]
+        }
+
+    except HTTPException:
+        raise
+
+    except Exception:
+        logger.exception("Cloudinary image upload failed")
+
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Image upload failed. Please try again."
+        )
+
+    finally:
+        await file.close()
 
 
 # CREATE A NEW CIVIC ISSUE
@@ -56,6 +157,7 @@ def create_issue(
         location=issue_data.location,
         latitude=issue_data.latitude,
         longitude=issue_data.longitude,
+        image_url=issue_data.image_url,
         reported_by=current_user.id,
         department_id=department_id,
         priority=priority

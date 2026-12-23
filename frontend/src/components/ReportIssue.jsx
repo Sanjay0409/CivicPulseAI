@@ -1,6 +1,5 @@
-
-import { useState } from 'react'
-import { createIssue } from '../services/api'
+import { useEffect, useState } from 'react'
+import { createIssue, uploadIssueImage } from '../services/api'
 
 function ReportIssue({ token, onIssueCreated, onCancel }) {
   const initialForm = {
@@ -13,15 +12,59 @@ function ReportIssue({ token, onIssueCreated, onCancel }) {
   }
 
   const [form, setForm] = useState(initialForm)
+  const [image, setImage] = useState(null)
+  const [imagePreview, setImagePreview] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+
+  useEffect(() => {
+    if (!image) {
+      setImagePreview('')
+      return
+    }
+
+    const previewUrl = URL.createObjectURL(image)
+    setImagePreview(previewUrl)
+
+    return () => URL.revokeObjectURL(previewUrl)
+  }, [image])
 
   function handleChange(event) {
     setForm({
       ...form,
       [event.target.name]: event.target.value,
     })
+  }
+
+  function handleImageChange(event) {
+    const selectedImage = event.target.files?.[0]
+
+    if (!selectedImage) return
+
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
+
+    if (!allowedTypes.includes(selectedImage.type)) {
+      setError('Please select a JPEG, PNG or WebP image.')
+      event.target.value = ''
+      return
+    }
+
+    if (selectedImage.size > 5 * 1024 * 1024) {
+      setError('Image size must not exceed 5 MB.')
+      event.target.value = ''
+      return
+    }
+
+    setError('')
+    setImage(selectedImage)
+  }
+
+  function removeImage() {
+    setImage(null)
+
+    const fileInput = document.getElementById('issue-image')
+    if (fileInput) fileInput.value = ''
   }
 
   async function handleSubmit(event) {
@@ -31,18 +74,33 @@ function ReportIssue({ token, onIssueCreated, onCancel }) {
     setSuccess('')
 
     try {
+      let imageUrl = null
+
+      if (image) {
+        setSuccess('Uploading your issue photo...')
+
+        imageUrl = await uploadIssueImage(image, token)
+      }
+
       const issueData = {
         ...form,
         latitude: Number(form.latitude),
         longitude: Number(form.longitude),
+        image_url: imageUrl,
       }
 
       await createIssue(issueData, token)
 
       setSuccess('Your civic issue has been submitted successfully!')
       setForm(initialForm)
+      setImage(null)
+
+      const fileInput = document.getElementById('issue-image')
+      if (fileInput) fileInput.value = ''
+
       onIssueCreated()
     } catch (err) {
+      setSuccess('')
       setError(err.message)
     } finally {
       setLoading(false)
@@ -124,6 +182,39 @@ function ReportIssue({ token, onIssueCreated, onCancel }) {
           required
         />
 
+        <div className="issue-image-section">
+          <label htmlFor="issue-image">Issue Photo (Optional)</label>
+
+          <p className="image-upload-help">
+            Take a photo or choose an image showing the civic issue.
+            JPEG, PNG and WebP formats, maximum 5 MB.
+          </p>
+
+          <input
+            id="issue-image"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            capture="environment"
+            onChange={handleImageChange}
+            disabled={loading}
+          />
+
+          {imagePreview && (
+            <div className="issue-image-preview">
+              <img src={imagePreview} alt="Selected civic issue" />
+
+              <button
+                type="button"
+                className="remove-image-button"
+                onClick={removeImage}
+                disabled={loading}
+              >
+                Remove Photo
+              </button>
+            </div>
+          )}
+        </div>
+
         {error && <p className="login-error">{error}</p>}
         {success && <p className="report-success">{success}</p>}
 
@@ -136,6 +227,7 @@ function ReportIssue({ token, onIssueCreated, onCancel }) {
             type="button"
             className="cancel-button"
             onClick={onCancel}
+            disabled={loading}
           >
             Cancel
           </button>
