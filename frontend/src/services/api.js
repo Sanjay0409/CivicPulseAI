@@ -1,4 +1,3 @@
-
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
 ).replace(/\/+$/, '')
@@ -36,6 +35,70 @@ export async function registerUser(name, email, password) {
 
   if (!response.ok) {
     throw new Error(data.detail || 'Registration failed')
+  }
+
+  return data
+}
+
+// Get current user's profile
+export async function getMyProfile(token) {
+  const response = await fetch(`${API_BASE_URL}/auth/me`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(data.detail || 'Failed to fetch profile')
+  }
+
+  return data
+}
+
+// Update current user's profile
+export async function updateMyProfile(profileData, token) {
+  const response = await fetch(`${API_BASE_URL}/auth/me`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(profileData),
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(data.detail || 'Failed to update profile')
+  }
+
+  return data
+}
+
+// Change current user's password
+export async function changeMyPassword(
+  currentPassword,
+  newPassword,
+  token
+) {
+  const response = await fetch(`${API_BASE_URL}/auth/change-password`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      current_password: currentPassword,
+      new_password: newPassword,
+    }),
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(data.detail || 'Failed to change password')
   }
 
   return data

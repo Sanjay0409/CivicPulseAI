@@ -301,7 +301,11 @@ function ManageStaff({ token }) {
         {loading ? (
           <p>Loading departments...</p>
         ) : (
-          <form className="staff-form" onSubmit={handleSubmit}>
+          <form
+            className="staff-form"
+            onSubmit={handleSubmit}
+            autoComplete="on"
+          >
             <div className="staff-form-group">
               <label htmlFor="staff-name">Staff Name</label>
               <input
@@ -311,6 +315,7 @@ function ManageStaff({ token }) {
                 placeholder="Enter staff member's name"
                 value={form.name}
                 onChange={handleChange}
+                autoComplete="name"
                 required
                 minLength={2}
               />
@@ -321,10 +326,11 @@ function ManageStaff({ token }) {
               <input
                 id="staff-email"
                 type="email"
-                name="email"
+                name="username"
                 placeholder="Enter email address"
                 value={form.email}
                 onChange={handleChange}
+                autoComplete="username"
                 required
               />
             </div>
@@ -334,10 +340,11 @@ function ManageStaff({ token }) {
               <input
                 id="staff-password"
                 type="password"
-                name="password"
+                name="new-password"
                 placeholder="Create a password"
                 value={form.password}
                 onChange={handleChange}
+                autoComplete="new-password"
                 required
                 minLength={12}
               />
@@ -448,6 +455,7 @@ function ManageStaff({ token }) {
                     <form
                       className="staff-form"
                       onSubmit={handlePasswordReset}
+                      autoComplete="on"
                     >
                       <div className="staff-form-group">
                         <label htmlFor={`reset-password-${member.id}`}>
@@ -457,6 +465,7 @@ function ManageStaff({ token }) {
                         <input
                           id={`reset-password-${member.id}`}
                           type="password"
+                          name="new-password"
                           placeholder="Enter new password"
                           value={newPassword}
                           onChange={e => setNewPassword(e.target.value)}

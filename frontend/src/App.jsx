@@ -9,6 +9,7 @@ import IssueDetails from './components/IssueDetails'
 import ManageStaff from './components/ManageStaff'
 import Analytics from './components/Analytics'
 import IssuesMap from './components/IssuesMap'
+import Settings from './components/Settings'
 
 import { getIssues, getDepartments } from './services/api'
 
@@ -24,11 +25,22 @@ function App() {
   const [selectedIssueId, setSelectedIssueId] = useState(null)
   const [detailsReturnPage, setDetailsReturnPage] = useState('issues')
 
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('civicpulse-theme')
+    return savedTheme === 'dark' ? 'dark' : 'light'
+  })
+
   // Search and filter states
   const [searchTerm, setSearchTerm] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('')
   const [priorityFilter, setPriorityFilter] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
+
+  // Apply and save the selected theme
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('civicpulse-theme', theme)
+  }, [theme])
 
   async function handleLogin(data) {
     setToken(data.access_token)
@@ -57,8 +69,6 @@ function App() {
     setSelectedIssueId(null)
   }
 
-  // Open full issue details and remember where the user came from.
-  // This lets the Back button return to the map or issues table correctly.
   function handleViewDetails(issueId, returnTo = activePage) {
     setDetailsReturnPage(returnTo)
     setSelectedIssueId(issueId)
@@ -116,7 +126,6 @@ function App() {
   const isDepartmentStaff = user.role === 'department_staff'
   const canViewMap = isAdmin || isDepartmentStaff
 
-  // Match department ID with department name
   function getDepartmentName(departmentId) {
     const department = departments.find(
       department => department.id === departmentId
@@ -125,7 +134,6 @@ function App() {
     return department?.name || 'Unassigned'
   }
 
-  // Apply search and filters
   const filteredIssues = issues.filter(issue => {
     const search = searchTerm.trim().toLowerCase()
 
@@ -241,7 +249,12 @@ function App() {
         </nav>
 
         <div className="sidebar-bottom">
-          <button className="nav-link">⚙️ Settings</button>
+          <button
+            className={`nav-link ${activePage === 'settings' ? 'active' : ''}`}
+            onClick={() => navigateTo('settings')}
+          >
+            ⚙️ Settings
+          </button>
 
           <button className="nav-link logout-button" onClick={handleLogout}>
             ↪ Logout
@@ -271,16 +284,20 @@ function App() {
               {activePage === 'analytics' && 'Admin Analytics Dashboard'}
 
               {activePage === 'map' && 'Civic Complaint Map'}
+
+              {activePage === 'settings' && 'Settings'}
             </h1>
 
             <p>
-              {activePage === 'analytics'
-                ? 'Monitor civic complaints, priorities and department performance.'
-                : activePage === 'map'
-                  ? 'Explore civic complaints across geographical locations.'
-                  : isCitizen
-                    ? 'Welcome to CivicPulse AI — track your complaints and help improve your city.'
-                    : 'Welcome to CivicPulse AI — smarter cities, better living.'}
+              {activePage === 'settings'
+                ? 'Manage your account, preferences and security.'
+                : activePage === 'analytics'
+                  ? 'Monitor civic complaints, priorities and department performance.'
+                  : activePage === 'map'
+                    ? 'Explore civic complaints across geographical locations.'
+                    : isCitizen
+                      ? 'Welcome to CivicPulse AI — track your complaints and help improve your city.'
+                      : 'Welcome to CivicPulse AI — smarter cities, better living.'}
             </p>
           </div>
 
@@ -296,7 +313,15 @@ function App() {
           </div>
         </header>
 
-        {activePage === 'report' ? (
+        {activePage === 'settings' ? (
+          <Settings
+            user={user}
+            token={token}
+            theme={theme}
+            onThemeChange={setTheme}
+            onProfileUpdated={setUser}
+          />
+        ) : activePage === 'report' ? (
           <ReportIssue
             token={token}
             onIssueCreated={() => {
@@ -396,7 +421,6 @@ function App() {
                 </div>
               </div>
 
-              {/* Search and Filters */}
               <div className="issue-filters">
                 <div className="filter-search">
                   <label htmlFor="issue-search">Search Issues</label>
