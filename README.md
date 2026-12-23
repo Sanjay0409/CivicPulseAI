@@ -34,6 +34,7 @@ The entire application is deployed using cloud hosting services and connected to
 ## ✨ Key Features
 
 ### 👤 Citizen Features
+
 - Citizen registration and secure login.
 - Submit civic complaints with descriptions, categories, and geographical locations.
 - AI-powered complaint priority prediction.
@@ -41,6 +42,7 @@ The entire application is deployed using cloud hosting services and connected to
 - View complaint history, timestamps, and resolution remarks.
 
 ### 🛡️ Administrator Features
+
 - Centralized complaint management dashboard.
 - Review and assign complaints to appropriate departments.
 - Manage department staff accounts.
@@ -50,6 +52,7 @@ The entire application is deployed using cloud hosting services and connected to
 - View reported complaints on an interactive map.
 
 ### 🏢 Department Staff Features
+
 - Secure department-specific login.
 - View complaints assigned to their department.
 - Update complaint progress.
@@ -57,6 +60,7 @@ The entire application is deployed using cloud hosting services and connected to
 - Add remarks describing the work performed.
 
 ### 🤖 AI and Machine Learning Features
+
 - Automatic complaint priority prediction.
 - TF-IDF text feature extraction.
 - Logistic Regression classification.
@@ -64,11 +68,13 @@ The entire application is deployed using cloud hosting services and connected to
 - Automatic department routing based on complaint category.
 
 ### 🗺️ Geographic Visualization
+
 - Interactive complaint map.
 - Display complaint locations using geographical coordinates.
 - Visualize civic infrastructure issues across Hyderabad.
 
 ### 📊 Analytics
+
 - Complaint statistics and status distribution.
 - Category-wise complaint analysis.
 - Priority-wise complaint monitoring.
@@ -100,6 +106,43 @@ The entire application is deployed using cloud hosting services and connected to
 
 ---
 
+## 🏗️ System Architecture
+
+The following diagram illustrates the major components of CivicPulse AI and how they interact.
+
+```mermaid
+flowchart TD
+    A["Citizens"] --> B["React Frontend<br/>Vite + CSS"]
+    C["Administrators"] --> B
+    D["Department Staff"] --> B
+
+    B --> E["FastAPI Backend<br/>REST APIs"]
+
+    E --> F["Authentication & Authorization<br/>JWT + Role-Based Access"]
+    E --> G["Issue Management APIs"]
+    E --> H["Department Management APIs"]
+    E --> I["Analytics APIs"]
+
+    G --> J["ML Priority Prediction<br/>TF-IDF + Logistic Regression"]
+    J --> K["Priority Classification<br/>Critical / High / Medium / Low"]
+
+    K --> L["Department Auto-Routing"]
+    L --> M["SQLAlchemy ORM"]
+    H --> M
+    I --> M
+    F --> M
+
+    M --> N[("Neon PostgreSQL Database")]
+
+    B --> O["React Leaflet"]
+    O --> P["OpenStreetMap"]
+
+    Q["Vercel"] -. Hosts .-> B
+    R["Render"] -. Hosts .-> E
+```
+
+---
+
 ## 🤖 Machine Learning Implementation
 
 CivicPulse AI uses a Machine Learning pipeline to predict the priority of reported civic complaints.
@@ -122,13 +165,13 @@ CivicPulse AI uses a Machine Learning pipeline to predict the priority of report
 
 ### Training Dataset
 
-The initial training dataset contains **300 synthetic examples across six civic complaint categories**.
+The production model's initial training dataset contains **300 synthetic examples across six civic complaint categories**.
 
-**Important:** The current model is an experimental implementation trained on synthetic data. Its predictions require further validation using real-world civic complaint datasets before being relied upon in actual municipal operations.
+**Important:** The current production model is an experimental implementation trained on synthetic data. Its predictions require further validation using real-world civic complaint datasets before being relied upon in actual municipal operations.
 
 ### ML Evaluation Report
 
-Detailed model experiments, dataset comparisons, cross-validation results, and model limitations are documented in [ML Evaluation Report](backend/ml/ML_EVALUATION_REPORT.md).
+Detailed model experiments, dataset comparisons, cross-validation results, and model limitations are documented in the [ML Evaluation Report](backend/ml/ML_EVALUATION_REPORT.md).
 
 ---
 
@@ -197,7 +240,7 @@ Public registration is intended for citizens. Administrator and department staff
 
 ---
 
-## 🏗️ Project Structure
+## 📂 Project Structure
 
 ```text
 CivicPulseAI/
@@ -215,7 +258,16 @@ CivicPulseAI/
 │   │   ├── datasets/
 │   │   ├── models/
 │   │   ├── predict_priority.py
-│   │   └── train_priority_model.py
+│   │   ├── train_priority_model.py
+│   │   ├── evaluate_priority_model.py
+│   │   ├── cross_validate_priority_model.py
+│   │   ├── analyze_priority_errors.py
+│   │   └── ML_EVALUATION_REPORT.md
+│   │
+│   ├── tests/
+│   │   ├── conftest.py
+│   │   ├── test_auth.py
+│   │   └── test_issues.py
 │   │
 │   ├── requirements.txt
 │   └── seed_initial_data.py
@@ -382,19 +434,19 @@ CivicPulse AI is deployed using cloud infrastructure.
 ### Deployment Flow
 
 ```text
-        Citizens / Administrators / Staff
-                       |
-                       v
-              Vercel - React Frontend
-                       |
-                       v
-              Render - FastAPI Backend
-                       |
-                       v
-                Neon PostgreSQL
-                       |
-                       v
-              Application Data
+       Citizens / Administrators / Staff
+                      |
+                      v
+             Vercel - React Frontend
+                      |
+                      v
+             Render - FastAPI Backend
+                      |
+                      v
+               Neon PostgreSQL
+                      |
+                      v
+             Application Data
 ```
 
 ### Live Links
@@ -412,9 +464,11 @@ CivicPulse AI is deployed using cloud infrastructure.
 The following screenshots demonstrate the main interfaces and functionality of CivicPulse AI.
 
 ### 1. Authentication
+
 ![Login and Registration](screenshots/login.png)
 
 ### 2. Citizen Module
+
 ![Citizen Dashboard](screenshots/citizen-dashboard.png)
 
 ![Citizen Report Issue](screenshots/report-issue.png)
@@ -424,6 +478,7 @@ The following screenshots demonstrate the main interfaces and functionality of C
 ![Complaint Status History](screenshots/issue-details2.png)
 
 ### 3. Administrator Module
+
 ![Admin Dashboard](screenshots/dashboard.png)
 
 ![All Issues](screenshots/all-issues.png)
@@ -433,6 +488,7 @@ The following screenshots demonstrate the main interfaces and functionality of C
 ![Departments](screenshots/departments.png)
 
 ### 4. Analytics and Geographic Monitoring
+
 ![Analytics Overview](screenshots/analytics1.png)
 
 ![Analytics Details](screenshots/analytics2.png)
@@ -440,6 +496,7 @@ The following screenshots demonstrate the main interfaces and functionality of C
 ![Interactive Complaint Map](screenshots/complaint-map.png)
 
 ### 5. Department Staff Module
+
 ![Department Staff Dashboard](screenshots/department-staff-dashboard.png)
 
 ---
@@ -474,6 +531,8 @@ CivicPulse AI currently includes:
 - Analytics dashboard.
 - Interactive complaint map.
 - Cloud PostgreSQL database integration.
+- Backend automated tests.
+- ML model evaluation experiments and documentation.
 - Live deployment using Vercel and Render.
 
 The application has been tested locally and on the live deployment, including citizen registration, complaint submission, department processing, status updates, and complaint closure.
